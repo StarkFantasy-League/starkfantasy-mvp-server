@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Repository, Between } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { SoccerMatch } from 'src/schema';
+import { SoccerMatch } from '../../../../../schema';
 
 @Injectable()
 export class SoccerMatchRepository {

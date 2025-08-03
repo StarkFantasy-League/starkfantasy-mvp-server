@@ -4,7 +4,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { SoccerMatchRepository } from '../repository/match.repository';
-import { SoccerMatch } from 'src/schema';
+import { SoccerMatch } from '../../../../../schema';
 
 @Injectable()
 export class SoccerMatchService {
