@@ -8,7 +8,7 @@ import {
   Put,
 } from '@nestjs/common';
 import { SoccerMatchService } from '../service/match.service';
-import { SoccerMatch } from 'src/schema';
+import { SoccerMatch } from '../../../../../schema';
 
 @Controller('soccer-match')
 export class SoccerMatchController {
