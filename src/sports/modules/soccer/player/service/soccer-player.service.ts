@@ -1,4 +1,8 @@
-import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { SoccerPlayerRepository } from '../repository/soccer-player.repository';
 import { SoccerPlayer } from 'src/schema';
 
@@ -48,7 +52,10 @@ export class SoccerPlayerService {
     return player;
   }
 
-  async update(id: string, playerData: Partial<SoccerPlayer>): Promise<SoccerPlayer> {
+  async update(
+    id: string,
+    playerData: Partial<SoccerPlayer>,
+  ): Promise<SoccerPlayer> {
     const existingPlayer = await this.playerRepo.findOne(id);
     if (!existingPlayer) {
       throw new NotFoundException('Player not found');
@@ -57,7 +64,9 @@ export class SoccerPlayerService {
       return await this.playerRepo.update(id, playerData);
     } catch (error) {
       if (error.code === '23505' || error.number === 2627) {
-        throw new ConflictException('The player information conflicts with an existing record');
+        throw new ConflictException(
+          'The player information conflicts with an existing record',
+        );
       }
       throw error;
     }

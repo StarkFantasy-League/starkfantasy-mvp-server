@@ -1,4 +1,8 @@
-export function calculateBattingPoints(runs: number, sixes: number, notOut: boolean): number {
+export function calculateBattingPoints(
+  runs: number,
+  sixes: number,
+  notOut: boolean,
+): number {
   let points = runs;
   points += sixes * 4;
 
@@ -11,7 +15,10 @@ export function calculateBattingPoints(runs: number, sixes: number, notOut: bool
   return points;
 }
 
-export function calculateBowlingPoints(wickets: number, maidens: number): number {
+export function calculateBowlingPoints(
+  wickets: number,
+  maidens: number,
+): number {
   let points = wickets * 25;
 
   if (wickets >= 3) points += 4;

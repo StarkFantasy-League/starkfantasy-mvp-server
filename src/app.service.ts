@@ -7,14 +7,13 @@ import { TaskPlayerHistory } from './sports/modules/job/player-history-cron.serv
 
 @Injectable()
 export class AppService {
-
   constructor(
     private readonly matchCronService: TaskMatchService,
     private readonly playerCronService: TaskPlayerService,
     private readonly performanceService: TaskPlayerPerformance,
     private readonly teamCronService: TaskTeamService,
-    private readonly playerHistoryService: TaskPlayerHistory
-  ){}
+    private readonly playerHistoryService: TaskPlayerHistory,
+  ) {}
 
   getHello(): string {
     return 'Hello World!';
@@ -29,16 +28,13 @@ export class AppService {
 
   async loadHistory() {
     await this.playerHistoryService.generatePlayerHistory();
-
   }
 
   async loadPerformances() {
     await this.performanceService.getPlayerPerformancesForWeek();
-
   }
 
   async deletePerformances() {
     await this.performanceService.deletePlayerPerformances();
-
   }
 }

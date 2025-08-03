@@ -7,7 +7,6 @@ import {
   OneToOne,
   JoinColumn,
   PrimaryColumn,
-  Generated,
 } from 'typeorm';
 
 @Entity()
@@ -125,8 +124,7 @@ export enum CricketPoolStatus {
 
 @Entity()
 export class CricketPool {
-  @PrimaryColumn()
-  @Generated('uuid')
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @Column()
@@ -135,8 +133,6 @@ export class CricketPool {
   @OneToOne(() => CricketMatch)
   @JoinColumn({ name: 'cricketMatchId' })
   match: CricketMatch;
-
-
 
   @Column({ type: 'varchar', length: 50, default: CricketPoolStatus.Pending })
   status: CricketPoolStatus; // e.g., 'pending', 'finished', 'cancelled'
@@ -147,17 +143,14 @@ export class CricketPool {
   @Column({ type: 'int', nullable: true })
   awayResult: number | null;
 
-
   constructor(matchId: string, poolId?: string) {
     this.cricketMatchId = matchId;
     // Generate a new UUID if no ID is provided
-    if (poolId)
-      this.id = poolId;
+    if (poolId) this.id = poolId;
     this.status = CricketPoolStatus.Pending; // Default status
     this.homeResult = null; // Default result
     this.awayResult = null; // Default result
   }
-
 }
 
 @Entity()
@@ -263,8 +256,7 @@ export class SoccerMatch {
 
 @Entity()
 export class SoccerPool {
-  @PrimaryColumn()
-  @Generated('uuid')
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @Column()
@@ -282,8 +274,7 @@ export class SoccerPool {
 
 @Entity()
 export class PlayerPerformance {
-  @PrimaryColumn()
-  @Generated('uuid')
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @Column()
@@ -331,8 +322,7 @@ export class PlayerPerformance {
 
 @Entity()
 export class BetsOptions {
-  @PrimaryColumn()
-  @Generated('uuid')
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @Column()
@@ -345,14 +335,13 @@ export class BetsOptions {
 
 @Entity('cricket_special_bet')
 export class SpecialBet {
-  @PrimaryColumn()
-  @Generated('uuid')
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column()
+  @Column('uuid')
   specialBetId: string;
 
-  @Column()
+  @Column('uuid')
   playerId: string;
 
   @ManyToOne(() => BetsOptions)
@@ -371,8 +360,7 @@ export class SpecialBet {
 
 @Entity()
 export class CricketPlayerHistorial {
-  @PrimaryColumn()
-  @Generated('uuid')
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
   @Column()
@@ -404,10 +392,10 @@ export class CricketPlayerHistorial {
     clean_sheet: number = 0,
     yellow_card: number = 0,
     red_card: number = 0,
-    runs: number = 0,
-    wickets: number = 0,
-    catches: number = 0,
-    points: number = 0,
+    // runs: number = 0,
+    // wickets: number = 0,
+    // catches: number = 0,
+    // points: number = 0,
   ) {
     this.playerId = playerId;
     this.goals = goals;
@@ -420,14 +408,13 @@ export class CricketPlayerHistorial {
 
 @Entity('soccer_special_bet')
 export class SoccerSpecialBet {
-  @PrimaryColumn()
-  @Generated('uuid')
+  @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column()
+  @Column('uuid')
   specialBetId: string;
 
-  @Column()
+  @Column('uuid')
   playerId: string;
 
   @ManyToOne(() => BetsOptions)

@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { PlayerHistoryRepository } from '../repository/player-history.repository'; 
+import { PlayerHistoryRepository } from '../repository/player-history.repository';
 import { CricketPlayerHistorial } from 'src/schema';
 
 @Injectable()
@@ -13,7 +13,7 @@ export class PlayerServiceHistory {
       entity.assists,
       entity.clean_sheet,
       entity.yellow_card,
-      entity.red_card
+      entity.red_card,
     );
     try {
       return await this.repo.create(historial);
@@ -71,7 +71,10 @@ export class PlayerServiceHistory {
 
   // 🟢 Añadir clean sheets por playerId
   async addCleanSheet(playerId: string, cleanSheet: number) {
-    const updated = await this.repo.addCleanSheetByPlayerId(playerId, cleanSheet);
+    const updated = await this.repo.addCleanSheetByPlayerId(
+      playerId,
+      cleanSheet,
+    );
     if (!updated) {
       throw new NotFoundException('player history not found');
     }
@@ -80,7 +83,10 @@ export class PlayerServiceHistory {
 
   // 🟢 Añadir tarjetas amarillas por playerId
   async addYellowCard(playerId: string, yellowCard: number) {
-    const updated = await this.repo.addYellowCardByPlayerId(playerId, yellowCard);
+    const updated = await this.repo.addYellowCardByPlayerId(
+      playerId,
+      yellowCard,
+    );
     if (!updated) {
       throw new NotFoundException('player history not found');
     }

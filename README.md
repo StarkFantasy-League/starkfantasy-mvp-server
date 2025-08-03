@@ -23,25 +23,124 @@
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+StarkFantasy MVP Server - A fantasy sports platform backend built with NestJS, supporting both Cricket and Soccer leagues with comprehensive player management, match scheduling, and pool betting features.
 
-## Project setup
+## Prerequisites
+
+- Node.js (v18 or higher)
+- Docker (for MariaDB database)
+- pnpm package manager
+
+## Quick Start
+
+### 1. Install Dependencies
 
 ```bash
-$ pnpm install
+pnpm install
 ```
 
-## Compile and run the project
+### 2. Setup Database (MariaDB with Docker)
 
 ```bash
-# development
-$ pnpm run start
+# Run MariaDB container
+docker run --name mariadb-starkfantasy \
+  -e MYSQL_ROOT_PASSWORD=password \
+  -e MYSQL_DATABASE=StarkFantasy \
+  -e MYSQL_USER=starkfantasy \
+  -e MYSQL_PASSWORD=password \
+  -p 3306:3306 \
+  -d mariadb:latest
 
-# watch mode
-$ pnpm run start:dev
+# Verify container is running
+docker ps
+```
 
-# production mode
-$ pnpm run start:prod
+### 3. Environment Configuration
+
+Create a `.env` file in the root directory:
+
+```env
+# Database Configuration
+DB_HOST=localhost
+DB_PORT=3306
+DB_USERNAME=starkfantasy
+DB_PASSWORD=password
+DB_DATABASE=StarkFantasy
+
+# Application Configuration
+PORT=3000
+NODE_ENV=development
+```
+
+### 4. Initialize Database Schema
+
+```bash
+# Run the SQL scripts to create tables
+# Use your preferred MySQL client or run:
+docker exec -i mariadb-starkfantasy mysql -ustarkfantasy -ppassword StarkFantasy < src/scripts/SoccerDb.sql
+```
+
+### 5. Run the Application
+
+```bash
+# Development mode with hot reload
+pnpm run start:dev
+
+# Production mode
+pnpm run start:prod
+
+# Standard development mode
+pnpm run start
+```
+
+The server will start on `http://localhost:3000`
+
+## API Endpoints
+
+### Cricket Endpoints
+- `GET/POST /cricket-match` - Cricket match management
+- `GET/POST /cricket-team` - Cricket team management
+- `GET/POST /cricket-player` - Cricket player management
+- `GET/POST /cricket-pool` - Cricket pool management
+
+### Soccer Endpoints
+- `GET/POST /soccer-match` - Soccer match management
+- `GET/POST /soccer-player` - Soccer player management
+- `GET/POST /soccer-pool` - Soccer pool management
+- `GET/POST /soccer-special-bet` - Soccer special betting
+
+### Additional Features
+- `GET/POST /player-performance` - Player performance tracking
+- `GET/POST /special-bet` - Special betting options
+- `GET/POST /player-history` - Player historical data
+
+## Database Management
+
+### Stop/Start Database
+
+```bash
+# Stop the database container
+docker stop mariadb-starkfantasy
+
+# Start the database container
+docker start mariadb-starkfantasy
+
+# Remove the database container (WARNING: This deletes all data)
+docker rm mariadb-starkfantasy
+```
+
+### Access Database
+
+```bash
+# Connect to MariaDB shell
+docker exec -it mariadb-starkfantasy mysql -ustarkfantasy -ppassword StarkFantasy
+
+# Or connect with external tools using:
+# Host: localhost
+# Port: 3306
+# Username: starkfantasy
+# Password: password
+# Database: StarkFantasy
 ```
 
 ## Run tests
@@ -96,3 +195,4 @@ Nest is an MIT-licensed open source project. It can grow thanks to the sponsors 
 ## License
 
 Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+

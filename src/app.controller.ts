@@ -30,4 +30,3 @@ export class AppController {
     return await this.appService.deletePerformances();
   }
 }
-

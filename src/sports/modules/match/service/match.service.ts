@@ -1,4 +1,8 @@
-import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { CricketMatchRepository } from '../repository/match.repository';
 import { CricketMatch } from 'src/schema';
 
@@ -11,7 +15,7 @@ export class CricketMatchService {
       entity.id,
       entity.homeTeamId,
       entity.awayTeamId,
-      entity.matchDate
+      entity.matchDate,
     );
     try {
       return await this.matchRepo.create(match);
@@ -27,10 +31,10 @@ export class CricketMatchService {
     return this.matchRepo.findAll();
   }
 
-   findByWeek (){
+  findByWeek() {
     return this.matchRepo.findByWeekRange();
-   }
-   
+  }
+
   async findOne(id: string) {
     const match = await this.matchRepo.findOne(id);
     if (!match) {
