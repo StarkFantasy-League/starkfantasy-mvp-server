@@ -29,6 +29,11 @@ export const getDatabaseConfig = (
   //   encrypt: false,
   //   trustServerCertificate: true,
   // },
+  extra: {
+    charset: 'utf8mb4_unicode_ci',
+  },
+  // Disable foreign key checks during synchronization
+  // dropSchema: false,
   entities: [
     CricketMatch,
     CricketTeam,

@@ -19,6 +19,7 @@ export class CricketTeamService {
     try {
       return await this.teamRepo.create(team);
     } catch (error) {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
       if (error.code === '23505' || error.number === 2627) {
         throw new ConflictException('The team ID already exists');
       }
@@ -50,6 +51,7 @@ export class CricketTeamService {
     try {
       return await this.teamRepo.update(id, updatedTeam);
     } catch (error) {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
       if (error.code === '23505' || error.number === 2627) {
         throw new ConflictException('The team ID already exists');
       }

@@ -21,6 +21,7 @@ import { TaskPlayerHistory } from './sports/modules/job/player-history-cron.serv
 import { SoccerPoolModule } from './sports/modules/soccer/pool/soccer-pool.module';
 import { SoccerSpecialBetModule } from './sports/modules/soccer/specialBets/soccer-special-bet.module';
 import { SoccerPlayerModule } from './sports/modules/soccer/player/soccer-player.module';
+import { SoccerMatchModule } from './sports/modules/soccer/match/match.module';
 import { TaskPoolService } from './sports/modules/job/pool-cron.service';
 
 @Module({
@@ -46,6 +47,7 @@ import { TaskPoolService } from './sports/modules/job/pool-cron.service';
     SoccerPoolModule,
     SoccerSpecialBetModule,
     SoccerPlayerModule,
+    SoccerMatchModule,
   ],
   controllers: [AppController],
   providers: [
@@ -55,7 +57,7 @@ import { TaskPoolService } from './sports/modules/job/pool-cron.service';
     TaskMatchService,
     TaskPlayerPerformance,
     TaskPlayerHistory,
-    TaskPoolService
+    TaskPoolService,
   ],
 })
 export class AppModule {}
