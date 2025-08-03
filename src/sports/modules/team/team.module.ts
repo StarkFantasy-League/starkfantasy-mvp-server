@@ -9,6 +9,6 @@ import { CricketTeamController } from './controllers/team.controller';
   imports: [TypeOrmModule.forFeature([CricketTeam])],
   controllers: [CricketTeamController],
   providers: [CricketTeamRepository, CricketTeamService],
-  exports: [CricketTeamService]
+  exports: [CricketTeamService],
 })
 export class CricketTeamModule {}

@@ -44,5 +44,5 @@ export const getDatabaseConfig = (
     SoccerPlayer,
     SoccerSpecialBet,
   ],
-  synchronize: false,
+  synchronize: true,
 });

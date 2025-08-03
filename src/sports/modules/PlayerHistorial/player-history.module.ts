@@ -9,6 +9,6 @@ import { CricketPlayerHistorial } from 'src/schema';
   imports: [TypeOrmModule.forFeature([CricketPlayerHistorial])],
   controllers: [PlayerHistoryController],
   providers: [PlayerHistoryRepository, PlayerServiceHistory],
-        exports: [PlayerServiceHistory], 
+  exports: [PlayerServiceHistory],
 })
 export class PlayerHistoryModule {}

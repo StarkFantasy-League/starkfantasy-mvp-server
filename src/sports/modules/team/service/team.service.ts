@@ -1,4 +1,8 @@
-import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { CricketTeamRepository } from '../repository/team.repository';
 import { CricketTeam } from 'src/schema';
 
@@ -7,7 +11,11 @@ export class CricketTeamService {
   constructor(private readonly teamRepo: CricketTeamRepository) {}
 
   async create(teamData: CricketTeam) {
-    const team = new CricketTeam(teamData.id, teamData.name, teamData.image_path);
+    const team = new CricketTeam(
+      teamData.id,
+      teamData.name,
+      teamData.image_path,
+    );
     try {
       return await this.teamRepo.create(team);
     } catch (error) {
@@ -30,7 +38,10 @@ export class CricketTeamService {
     return team;
   }
 
-  async update(id: string, teamData: Partial<CricketTeam>): Promise<CricketTeam> {
+  async update(
+    id: string,
+    teamData: Partial<CricketTeam>,
+  ): Promise<CricketTeam> {
     const existingTeam = await this.teamRepo.findOne(id);
     if (!existingTeam) {
       throw new NotFoundException('Team not found');
@@ -45,7 +56,6 @@ export class CricketTeamService {
       throw error;
     }
   }
-
 
   async delete(id: string): Promise<void> {
     const team = await this.teamRepo.findOne(id);

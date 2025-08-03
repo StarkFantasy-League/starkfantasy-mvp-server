@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Param, Delete, Patch } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  Patch,
+} from '@nestjs/common';
 import { CricketPlayerHistorial } from 'src/schema';
 import { PlayerServiceHistory } from '../service/player-history.service';
 
@@ -32,27 +40,42 @@ export class PlayerHistoryController {
   }
 
   @Patch('add-assists/:playerId')
-  addAssists(@Param('playerId') playerId: string, @Body('assists') assists: number) {
+  addAssists(
+    @Param('playerId') playerId: string,
+    @Body('assists') assists: number,
+  ) {
     return this.playerHistoryService.addAssists(playerId, assists);
   }
 
   @Patch('add-clean-sheet/:playerId')
-  addCleanSheet(@Param('playerId') playerId: string, @Body('clean_sheet') cleanSheet: number) {
+  addCleanSheet(
+    @Param('playerId') playerId: string,
+    @Body('clean_sheet') cleanSheet: number,
+  ) {
     return this.playerHistoryService.addCleanSheet(playerId, cleanSheet);
   }
 
   @Patch('add-yellow-card/:playerId')
-  addYellowCard(@Param('playerId') playerId: string, @Body('yellow_card') yellowCard: number) {
+  addYellowCard(
+    @Param('playerId') playerId: string,
+    @Body('yellow_card') yellowCard: number,
+  ) {
     return this.playerHistoryService.addYellowCard(playerId, yellowCard);
   }
 
   @Patch('add-red-card/:playerId')
-  addRedCard(@Param('playerId') playerId: string, @Body('red_card') redCard: number) {
+  addRedCard(
+    @Param('playerId') playerId: string,
+    @Body('red_card') redCard: number,
+  ) {
     return this.playerHistoryService.addRedCard(playerId, redCard);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() data: Partial<CricketPlayerHistorial>) {
+  update(
+    @Param('id') id: string,
+    @Body() data: Partial<CricketPlayerHistorial>,
+  ) {
     return this.playerHistoryService.update(id, data);
   }
 }

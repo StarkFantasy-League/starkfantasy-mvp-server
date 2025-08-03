@@ -1,7 +1,7 @@
-import { Injectable } from "@nestjs/common";
-import { Repository } from "typeorm";
+import { Injectable } from '@nestjs/common';
+import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { CricketPlayerHistorial } from "src/schema";
+import { CricketPlayerHistorial } from 'src/schema';
 
 @Injectable()
 export class PlayerHistoryRepository {

@@ -1,7 +1,7 @@
 import {
   Entity,
   Column,
-  PrimaryGeneratedColumn,
+  // PrimaryGeneratedColumn,
   OneToMany,
   ManyToOne,
   OneToOne,
@@ -136,8 +136,6 @@ export class CricketPool {
   @JoinColumn({ name: 'cricketMatchId' })
   match: CricketMatch;
 
-
-
   @Column({ type: 'varchar', length: 50, default: CricketPoolStatus.Pending })
   status: CricketPoolStatus; // e.g., 'pending', 'finished', 'cancelled'
 
@@ -147,17 +145,14 @@ export class CricketPool {
   @Column({ type: 'int', nullable: true })
   awayResult: number | null;
 
-
   constructor(matchId: string, poolId?: string) {
     this.cricketMatchId = matchId;
     // Generate a new UUID if no ID is provided
-    if (poolId)
-      this.id = poolId;
+    if (poolId) this.id = poolId;
     this.status = CricketPoolStatus.Pending; // Default status
     this.homeResult = null; // Default result
     this.awayResult = null; // Default result
   }
-
 }
 
 @Entity()
@@ -404,10 +399,10 @@ export class CricketPlayerHistorial {
     clean_sheet: number = 0,
     yellow_card: number = 0,
     red_card: number = 0,
-    runs: number = 0,
-    wickets: number = 0,
-    catches: number = 0,
-    points: number = 0,
+    // runs: number = 0,
+    // wickets: number = 0,
+    // catches: number = 0,
+    // points: number = 0,
   ) {
     this.playerId = playerId;
     this.goals = goals;

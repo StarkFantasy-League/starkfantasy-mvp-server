@@ -1,7 +1,7 @@
-import { Injectable, ConflictException } from "@nestjs/common";
-import { Repository } from "typeorm";
+import { Injectable, ConflictException } from '@nestjs/common';
+import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
-import { CricketTeam } from "src/schema";
+import { CricketTeam } from 'src/schema';
 
 @Injectable()
 export class CricketTeamRepository {
@@ -27,7 +27,10 @@ export class CricketTeamRepository {
     return this.repo.findOne({ where: { id } });
   }
 
-  async update(id: string, teamData: Partial<CricketTeam>): Promise<CricketTeam> {
+  async update(
+    id: string,
+    teamData: Partial<CricketTeam>,
+  ): Promise<CricketTeam> {
     const existing = await this.repo.findOne({ where: { id } });
     if (!existing) {
       throw new ConflictException('The team ID does not exist');

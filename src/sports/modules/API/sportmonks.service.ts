@@ -6,12 +6,13 @@ import { CricketTeamService } from '../team/service/team.service';
 @Injectable()
 export class SportmonksService {
   private readonly baseUrl = 'https://cricket.sportmonks.com/api/v2.0';
-  private readonly apiToken = 'M58LT1HVTbcX4Oq2ONusQIdLLVPkQLRtU7AMQWHcKY4XDMvUPP16NseXnF5P';
+  private readonly apiToken =
+    'M58LT1HVTbcX4Oq2ONusQIdLLVPkQLRtU7AMQWHcKY4XDMvUPP16NseXnF5P';
 
   constructor(
     private readonly httpService: HttpService,
-    private readonly cricketTeamService: CricketTeamService
-  ) { }
+    private readonly cricketTeamService: CricketTeamService,
+  ) {}
 
   // Obtener el ID de la temporada, para no tener que cambiarlo manualmente cada vez que se reinicie la liga
   private async getLatestIPLSeasonId(): Promise<number> {
@@ -27,7 +28,6 @@ export class SportmonksService {
     const response$ = this.httpService.get(url);
     const response = await lastValueFrom(response$);
     return response.data.data.teams;
-
   }
 
   // Obtener la posicion por el ID
@@ -37,7 +37,6 @@ export class SportmonksService {
     const response = await lastValueFrom(response$);
     return response.data;
   }
-
 
   //Obtener los jugadores por los equipos
   async getAllPlayersFromStoredTeams(): Promise<any[]> {
@@ -63,7 +62,10 @@ export class SportmonksService {
                 const positionData = await this.getPosition(positionId);
                 positionName = positionData.data?.name || 'Unknown';
               } catch (err) {
-                console.warn(`⚠️ No se pudo obtener la posición del jugador ${player.id}:`, err.message);
+                console.warn(
+                  `⚠️ No se pudo obtener la posición del jugador ${player.id}:`,
+                  err.message,
+                );
               }
             }
 
@@ -74,23 +76,24 @@ export class SportmonksService {
             });
           }
         }
-
       } catch (error) {
-        console.error(`❌ Error al obtener jugadores del equipo ${team.name} (${team.id}):`, error.message);
+        console.error(
+          `❌ Error al obtener jugadores del equipo ${team.name} (${team.id}):`,
+          error.message,
+        );
       }
     }
 
     return allPlayers;
   }
 
-  //Obtener los partidos 
-  async getSeasonMatches(includeScore:boolean = false): Promise<any> {
+  //Obtener los partidos
+  async getSeasonMatches(includeScore: boolean = false): Promise<any> {
     const seasonId = await this.getLatestIPLSeasonId();
-    const url = `${this.baseUrl}/fixtures?api_token=${this.apiToken}&filter[season_id]=${seasonId}${includeScore?'&include=scoreboards':''}`;
+    const url = `${this.baseUrl}/fixtures?api_token=${this.apiToken}&filter[season_id]=${seasonId}${includeScore ? '&include=scoreboards' : ''}`;
     const response$ = this.httpService.get(url);
     const response = await lastValueFrom(response$);
     return response.data.data;
-
   }
 
   //Obtener las actuaciones por fecha
@@ -101,5 +104,4 @@ export class SportmonksService {
     const response = await lastValueFrom(response$);
     return response.data.data;
   }
-
 }

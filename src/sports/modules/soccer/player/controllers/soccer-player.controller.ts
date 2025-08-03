@@ -1,4 +1,12 @@
-import { Controller, Get, Post, Body, Param, Delete, Put } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Param,
+  Delete,
+  Put,
+} from '@nestjs/common';
 import { SoccerPlayerService } from '../service/soccer-player.service';
 import { SoccerPlayer } from 'src/schema';
 
@@ -22,7 +30,10 @@ export class SoccerPlayerController {
   }
 
   @Put(':id')
-  update(@Param('id') id: string, @Body() playerData: Partial<SoccerPlayer>): Promise<SoccerPlayer> {
+  update(
+    @Param('id') id: string,
+    @Body() playerData: Partial<SoccerPlayer>,
+  ): Promise<SoccerPlayer> {
     return this.playerService.update(id, playerData);
   }
 
